@@ -1,21 +1,37 @@
 
-/* ==========================================
-   VENTAS YAZZ - IDENTIDAD VISUAL
-========================================== */
+/* =====================================================
+   VENTAS YAZZ
+   DISEÑO COMPLETO - TIENDA DE VARIEDADES
+   MOBILE FIRST
+===================================================== */
+
+/* =====================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+===================================================== */
 
 :root {
   --primary: #ff861f;
-  --primary-dark: #e66c0c;
+  --primary-dark: #e9680b;
+  --primary-light: #ffb34f;
   --accent: #ffca3a;
-  --dark: #202020;
+
+  --dark: #242424;
+  --dark-soft: #353535;
+
   --background: #f5f5f5;
   --white: #ffffff;
+
   --text: #252525;
   --muted: #777777;
+
   --danger: #e84141;
   --success: #20a464;
+
   --radius: 15px;
-  --shadow: 0 5px 20px rgba(0,0,0,0.07);
+
+  --shadow:
+    0 5px 20px rgba(0,0,0,0.07);
+
   --transition: 0.3s ease;
 }
 
@@ -43,79 +59,275 @@ img {
   display: block;
 }
 
-/* ==========================================
-   ENCABEZADO
-========================================== */
+/* =====================================================
+   2. HEADER PRINCIPAL VENTAS YAZZ
+===================================================== */
 
 header {
-  background: linear-gradient(135deg, #202020, #353535);
-  color: white;
-  padding: 22px 15px;
-  text-align: center;
+  --orange: #ff861f;
+
   position: relative;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-  border-bottom: 4px solid var(--primary);
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 210px;
+  padding: 35px 15px 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: white;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(255,255,255,0.28),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(255,190,90,0.35),
+      transparent 38%
+    ),
+    linear-gradient(
+      125deg,
+      #f36b12 0%,
+      #ff941f 45%,
+      #ff6b0b 100%
+    );
+
+  border-bottom: 5px solid #252525;
+
+  box-shadow:
+    0 8px 25px rgba(210,100,15,0.20),
+    inset 0 -10px 25px rgba(180,70,0,0.10);
 }
 
+/* Círculos decorativos */
+
+header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 350px;
+  height: 350px;
+
+  top: -220px;
+  left: -100px;
+
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.20);
+
+  box-shadow:
+    0 0 0 25px rgba(255,255,255,0.05),
+    0 0 0 55px rgba(255,255,255,0.04);
+
+  animation: headerOrbita 12s linear infinite;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 280px;
+  height: 280px;
+
+  right: -100px;
+  bottom: -220px;
+
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.22);
+
+  box-shadow:
+    0 0 0 25px rgba(255,255,255,0.05),
+    0 0 0 55px rgba(255,255,255,0.04);
+
+  animation: headerOrbita 15s linear infinite reverse;
+}
+
+/* Contenido del encabezado */
+
 .header-content {
+  position: relative;
+  z-index: 2;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 900px;
+
   gap: 10px;
+
+  animation: headerEntrada 0.9s ease both;
 }
+
+/* Logo */
 
 .logo {
-  width: 38%;
-  max-width: 155px;
+  width: 35%;
+  max-width: 150px;
   height: auto;
+
   object-fit: contain;
-  animation: logoEntrada 0.7s ease both;
+
+  filter:
+    drop-shadow(0 5px 8px rgba(90,35,0,0.20));
+
+  animation: logoFlotante 4s ease-in-out infinite;
+
+  transition: transform 0.4s ease;
 }
 
-/* ==========================================
-   BOTÓN LOGIN
-========================================== */
+.logo:hover {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Reflejo animado */
+
+.header-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 120%;
+  height: 100%;
+
+  top: 0;
+  left: -120%;
+
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255,255,255,0.15) 50%,
+    transparent 65%
+  );
+
+  animation: headerBrillo 7s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   3. BOTÓN LOGIN
+===================================================== */
 
 .login-button {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 9px 14px;
-  background: var(--primary);
+  z-index: 5;
+
+  top: 14px;
+  left: 14px;
+
+  padding: 10px 16px;
+
+  background: rgba(35,35,35,0.90);
   color: white;
+
   text-decoration: none;
-  border-radius: 9px;
+
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 30px;
+
   font-size: 0.85rem;
   font-weight: 700;
-  transition: var(--transition);
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+
+  transition: all 0.3s ease;
 }
 
 .login-button:hover {
-  background: var(--primary-dark);
-  transform: translateY(-2px);
+  background: white;
+  color: #e96a0d;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 7px 18px rgba(0,0,0,0.20);
 }
 
-/* ==========================================
-   MENÚ DE CATEGORÍAS
-========================================== */
+/* =====================================================
+   4. BOTÓN AGREGAR
+===================================================== */
+
+.add-button {
+  position: absolute;
+  z-index: 5;
+
+  top: 14px;
+  right: 14px;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #252525;
+  color: white;
+
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+
+  font-size: 27px;
+  font-weight: 400;
+
+  text-decoration: none;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+
+  transition: all 0.3s ease;
+}
+
+.add-button:hover {
+  background: white;
+  color: #f07816;
+
+  transform: rotate(90deg) scale(1.12);
+}
+
+.add-button:active {
+  transform: scale(0.9);
+}
+
+/* =====================================================
+   5. MENÚ DE CATEGORÍAS
+===================================================== */
 
 .categorias {
   display: flex;
   justify-content: center;
   align-items: center;
+
   flex-wrap: wrap;
   gap: 8px;
+
   padding: 13px 10px;
+
   background: #292929;
+
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
 }
 
 .categorias a {
   color: white;
+
   text-decoration: none;
+
   padding: 9px 13px;
+
   border-radius: 8px;
+
   font-size: 0.9rem;
   font-weight: 600;
+
   transition: var(--transition);
 }
 
@@ -123,65 +335,87 @@ header {
 .categorias a.active {
   background: var(--primary);
   color: white;
+
   transform: translateY(-2px);
 }
 
-/* ==========================================
-   CONTENIDO PRINCIPAL
-========================================== */
+/* =====================================================
+   6. CONTENIDO PRINCIPAL
+===================================================== */
 
 main {
   width: 100%;
   max-width: 1250px;
+
   margin: auto;
+
   padding: 22px 12px;
 }
 
-/* ==========================================
-   CUADRÍCULA DE PRODUCTOS
-========================================== */
+/* =====================================================
+   7. CUADRÍCULA DE PRODUCTOS
+===================================================== */
 
 #platos-container {
   display: grid;
+
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 13px;
+
   width: 100%;
 }
 
-/* ==========================================
-   TARJETAS DE PRODUCTOS
-========================================== */
+/* =====================================================
+   8. TARJETAS DE PRODUCTOS
+===================================================== */
 
 .plato {
   background: var(--white);
+
   border-radius: var(--radius);
+
   overflow: hidden;
+
   box-shadow: var(--shadow);
+
   text-align: center;
+
   padding-bottom: 14px;
+
   transition:
     transform var(--transition),
     box-shadow var(--transition);
+
   animation: productoEntrada 0.5s ease both;
 }
 
 .plato:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.12);
 }
 
-/* ==========================================
-   IMÁGENES UNIFORMES
-========================================== */
+/* =====================================================
+   9. IMÁGENES DE PRODUCTOS
+   TODAS DEL MISMO TAMAÑO
+===================================================== */
 
 .plato-imagen {
   display: block;
+
   width: 100%;
+
   aspect-ratio: 1 / 1;
+
   height: auto;
+
   object-fit: cover;
   object-position: center;
+
   background: #eeeeee;
+
   transition: transform 0.45s ease;
 }
 
@@ -189,123 +423,124 @@ main {
   transform: scale(1.04);
 }
 
-/* ==========================================
-   TEXTOS
-========================================== */
+/* =====================================================
+   10. TEXTOS DE PRODUCTOS
+===================================================== */
 
 .plato h3 {
   margin: 12px 8px 5px;
+
   font-size: 1rem;
   font-weight: 700;
+
   color: var(--dark);
+
   line-height: 1.35;
 }
 
 .plato h4 {
   margin: 4px 8px;
+
   font-size: 0.85rem;
   font-weight: 500;
+
   color: var(--muted);
 }
 
 .plato p {
   margin: 7px 5px;
+
   font-size: 1.05rem;
   font-weight: 800;
+
   color: var(--primary-dark);
 }
 
-/* ==========================================
-   BOTONES DE PRODUCTOS
-========================================== */
+/* =====================================================
+   11. BOTONES DE PRODUCTOS
+===================================================== */
 
 .plato button {
   background: var(--primary);
   color: white;
+
   border: none;
   border-radius: 9px;
+
   padding: 10px 15px;
+
   font-size: 0.9rem;
   font-weight: 700;
+
   cursor: pointer;
+
   margin-top: 8px;
+
   transition: var(--transition);
 }
 
 .plato button:hover {
   background: var(--primary-dark);
+
   transform: translateY(-2px);
-  box-shadow: 0 5px 12px rgba(255,134,31,0.25);
+
+  box-shadow:
+    0 5px 12px rgba(255,134,31,0.25);
 }
 
 .plato button:active {
   transform: scale(0.96);
 }
 
-/* ==========================================
-   BOTÓN AGREGAR PRODUCTO
-========================================== */
-
-.add-button {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  width: 43px;
-  height: 43px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--primary);
-  color: white;
-  text-decoration: none;
-  border-radius: 50%;
-  font-size: 27px;
-  font-weight: 400;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  transition: var(--transition);
-}
-
-.add-button:hover {
-  background: var(--primary-dark);
-  transform: rotate(90deg) scale(1.08);
-}
-
-/* ==========================================
-   INFORMACIÓN
-========================================== */
+/* =====================================================
+   12. SECCIÓN INFORMACIÓN
+===================================================== */
 
 #about {
   padding: 25px 18px;
+
   margin-top: 25px;
+
   text-align: center;
+
   background: white;
+
   border-radius: var(--radius);
+
   box-shadow: var(--shadow);
 }
 
 #about p {
   color: var(--muted);
+
   line-height: 1.8;
 }
 
-/* ==========================================
-   FOOTER
-========================================== */
+/* =====================================================
+   13. FOOTER
+===================================================== */
 
 footer {
   background: var(--dark);
+
   color: white;
+
   text-align: center;
+
   padding: 22px 12px;
+
   margin-top: 25px;
+
   width: 100%;
+
   border-top: 3px solid var(--primary);
+
   font-size: 0.9rem;
 }
 
-/* ==========================================
-   ANIMACIONES
-========================================== */
+/* =====================================================
+   14. ANIMACIONES GENERALES
+===================================================== */
 
 @keyframes productoEntrada {
   from {
@@ -319,23 +554,73 @@ footer {
   }
 }
 
-@keyframes logoEntrada {
+@keyframes headerEntrada {
   from {
     opacity: 0;
-    transform: scale(0.85);
+    transform: translateY(-20px);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
-/* ==========================================
-   TABLETS
-========================================== */
+@keyframes logoFlotante {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes headerOrbita {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes headerBrillo {
+  0%, 65% {
+    left: -120%;
+  }
+
+  100% {
+    left: 120%;
+  }
+}
+
+/* =====================================================
+   15. TABLETS
+===================================================== */
 
 @media (min-width: 600px) {
+
+  header {
+    min-height: 260px;
+    padding: 40px 25px;
+  }
+
+  .logo {
+    width: 20%;
+    max-width: 175px;
+  }
+
+  .login-button {
+    top: 20px;
+    left: 22px;
+  }
+
+  .add-button {
+    top: 20px;
+    right: 22px;
+  }
 
   main {
     padding: 30px 22px;
@@ -349,18 +634,25 @@ footer {
   .plato h3 {
     font-size: 1.1rem;
   }
-
-  .logo {
-    width: 20%;
-    max-width: 180px;
-  }
 }
 
-/* ==========================================
-   ORDENADORES
-========================================== */
+/* =====================================================
+   16. ORDENADORES
+===================================================== */
 
 @media (min-width: 900px) {
+
+  header {
+    min-height: 290px;
+  }
+
+  .header-content {
+    gap: 14px;
+  }
+
+  .logo {
+    max-width: 190px;
+  }
 
   main {
     padding: 40px 25px;
@@ -374,22 +666,53 @@ footer {
   .categorias {
     gap: 16px;
   }
+
 }
 
-/* ==========================================
-   PANTALLAS GRANDES
-========================================== */
+/* =====================================================
+   17. PANTALLAS GRANDES
+===================================================== */
 
 @media (min-width: 1200px) {
 
   #platos-container {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
+
 }
 
-/* ==========================================
-   ACCESIBILIDAD
-========================================== */
+/* =====================================================
+   18. MÓVILES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 380px) {
+
+  header {
+    min-height: 185px;
+    padding: 48px 10px 25px;
+  }
+
+  .logo {
+    width: 30%;
+    max-width: 105px;
+  }
+
+  .login-button {
+    font-size: 0.75rem;
+    padding: 8px 11px;
+  }
+
+  .add-button {
+    width: 38px;
+    height: 38px;
+    font-size: 23px;
+  }
+
+}
+
+/* =====================================================
+   19. ACCESIBILIDAD Y MOVIMIENTO REDUCIDO
+===================================================== */
 
 button:focus-visible,
 a:focus-visible {
@@ -398,11 +721,20 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+  header::before,
+  header::after,
+  .logo,
+  .header-content,
+  .header-content::before {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
+
 }
