@@ -1,20 +1,22 @@
-/* Estilos generales */
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f9;
-  margin: 5px;
-  padding: 20px;
-}
 
-body, html {
-  margin: 0;     /* Elimina los márgenes predeterminados */
-  padding: 0;    /* Elimina el padding predeterminado */
-  box-sizing: border-box; /* Asegura que el padding y el borde se incluyan en el ancho y alto total */
-}
-/* Elimina márgenes y rellenos predeterminados */
-body, header {
-  margin: 0;
-  padding: 0;
+/* ==========================================
+   VENTAS YAZZ - IDENTIDAD VISUAL
+========================================== */
+
+:root {
+  --primary: #ff861f;
+  --primary-dark: #e66c0c;
+  --accent: #ffca3a;
+  --dark: #202020;
+  --background: #f5f5f5;
+  --white: #ffffff;
+  --text: #252525;
+  --muted: #777777;
+  --danger: #e84141;
+  --success: #20a464;
+  --radius: 15px;
+  --shadow: 0 5px 20px rgba(0,0,0,0.07);
+  --transition: 0.3s ease;
 }
 
 * {
@@ -23,226 +25,384 @@ body, header {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
 
 header {
-  background-color: #506ea6;
-  color: rgb(0, 0, 0);
-  padding: 15px;
+  background: linear-gradient(135deg, #202020, #353535);
+  color: white;
+  padding: 22px 15px;
   text-align: center;
-  position: relative; /* Necesario para posicionar el botón */
-}
-.header-content {
-  display: flex;
-  flex-direction: column; /* Coloca los elementos en columna */
-  align-items: center; /* Centra horizontalmente */
-  gap: 0px; /* Espacio entre la imagen y el título */
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  border-bottom: 4px solid var(--primary);
 }
 
-/* Estilos del botón de Login */
-.login-button {
-  position: absolute; /* Posiciona el botón de forma absoluta */
-  top: 10px; /* Distancia desde la parte superior */
-  left: 10px; /* Distancia desde la izquierda */
-  padding: 10px 20px;
-  background-color: #000000;
-  color: rgb(255, 240, 78);
-  text-decoration: none;
-  border-radius: 5px;
-  font-size: 1em;
-  transition: background-color 0.3s ease; /* Transición suave */
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .logo {
-  width: 15%; /* Ajusta el tamaño de la imagen */
-  height: auto; /* Mantiene la proporción */
+  width: 38%;
+  max-width: 155px;
+  height: auto;
+  object-fit: contain;
+  animation: logoEntrada 0.7s ease both;
+}
 
+/* ==========================================
+   BOTÓN LOGIN
+========================================== */
+
+.login-button {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 9px 14px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: var(--transition);
 }
 
 .login-button:hover {
-  background-color: #555; /* Cambia el color al pasar el mouse */
+  background: var(--primary-dark);
+  transform: translateY(-2px);
 }
 
-/* Estilos para el contenedor de categorías */
+/* ==========================================
+   MENÚ DE CATEGORÍAS
+========================================== */
+
 .categorias {
-  display: flex; /* Hace que los elementos se coloquen uno al lado del otro */
-  justify-content: center; /* Centra los elementos horizontalmente */
-  background-color: #506ea6; /* Color de fondo del menú */
-  padding: 10px; /* Espaciado interno */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 10px;
+  background: #292929;
 }
 
-/* Estilos para los enlaces */
 .categorias a {
-  color: rgb(255, 240, 78); /* Color del texto */
-  text-decoration: none; /* Quita el subrayado de los enlaces */
-  padding: 0px; /* Espaciado interno (arriba/abajo y izquierda/derecha) */
-  margin: 0 5px; /* Espaciado entre los enlaces */
-  border-radius: 5px; /* Bordes redondeados */
-  transition: background-color 0.3s; /* Transición suave para el efecto hover */
+  color: white;
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
 }
 
-/* Efecto hover (cuando el cursor pasa sobre los enlaces) */
-.categorias a:hover {
-  background-color: #555; /* Cambia el color de fondo al pasar el cursor */
-}
-
-/* Estilo para el enlace activo (opcional) */
+.categorias a:hover,
 .categorias a.active {
-  background-color: #4CAF50; /* Color de fondo para el enlace activo */
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
 }
 
-/* Estilos del contenido principal */
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
 main {
-  padding: 5%;
-  margin-bottom: 2%; /* Margen inferior para el footer */
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 22px 12px;
 }
 
-/* Contenedor de las bebidas */
+/* ==========================================
+   CUADRÍCULA DE PRODUCTOS
+========================================== */
+
 #platos-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas */
-  gap: 10px; /* Espacio entre las bebidas */
-  background-color: transparent; /* Fondo transparente */
-}
-
-/* Estilos de cada bebida */
-.plato {
-  background-color:transparent;
-  border-radius: 2px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 0px;
-  text-align: center;
-}
-
-.plato-imagen {
-  width: 100%; /* La imagen ocupa el 100% del ancho del contenedor */
-  height: auto; /* La altura se ajusta automáticamente */
-  border-radius: 1px;
-  object-fit: cover; /* Asegura que la imagen se ajuste correctamente */
-}
-
-.plato h3 {
-  margin: 10px 0 5px;
-  font-size: 1.2em;
-  color: #333;
-}
-.plato h4 {
-  margin: 0;
-  font-size: 1em;
-  color: #666;
-}
-
-.plato p {
-  margin: 0;
-  font-size: 1.2em;
-  color: #555;
-}
-
-/* Estilos para la sección de información */
-#about {
-  padding: 20px;
-  text-align: center;
-  background-color:transparent; /* Fondo claro */
-  margin-top: 20px; /* Espacio después de los productos */
-
-}
-
-#about p {
-  color: #555; /* Color del texto */
-  line-height: 1.6; /* Espaciado entre líneas */
-}
-
-
-/* Estilos del botón de eliminar */
-.plato button {
-  background-color: #ff4d4d; /* Color rojo */
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 10px;
-  font-size: 1em;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin-top: 10px; /* Espacio entre el texto y el botón */
-}
-
-.plato button:hover {
-  background-color: #cc0000; /* Color rojo más oscuro al pasar el mouse */
-}
-
-/* Estilos del footer */
-footer {
-  background-color: #333;
-  color: white;
-  text-align: center;
-  padding: 10px;
-  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
   width: 100%;
 }
 
-/* Responsividad */
-@media (max-width: 768px) {
-  #platos-container {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Menos columnas en pantallas pequeñas */
-  }
+/* ==========================================
+   TARJETAS DE PRODUCTOS
+========================================== */
 
-  .plato h3 {
-    font-size: 1.3em; /* Tamaño de fuente más pequeño */
-  }
-
-  .plato p {
-    font-size: 1em; /* Tamaño de fuente más pequeño */
-  }
-
-  .login-button {
-    font-size: 0.9em; /* Tamaño de fuente más pequeño */
-    padding: 8px 16px; /* Padding más pequeño */
-  }
+.plato {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  text-align: center;
+  padding-bottom: 14px;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+  animation: productoEntrada 0.5s ease both;
 }
 
-@media (max-width: 480px) {
-  #platos-container {
-    grid-template-columns: repeat(2, 1fr); /* Asegura que haya 2 columnas en pantallas pequeñas */
-  }
-  .logo
-  {
-    width: 45%; /* Ajusta el tamaño de la imagen */
-  }
-
-  .plato h3 {
-    font-size: 1.2em; /* Tamaño de fuente más pequeño */
-  }
-
-  .plato p {
-    font-size: 0.9em; /* Tamaño de fuente más pequeño */
-  }
-
-  .login-button {
-    font-size: 0.8em; /* Tamaño de fuente más pequeño */
-    padding: 6px 12px; /* Padding más pequeño */
-  }
+.plato:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
 }
 
+/* ==========================================
+   IMÁGENES UNIFORMES
+========================================== */
 
-/* Estilos para el botón de agregar */
-.add-button {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background-color: #28a745; /* Color verde */
+.plato-imagen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  background: #eeeeee;
+  transition: transform 0.45s ease;
+}
+
+.plato:hover .plato-imagen {
+  transform: scale(1.04);
+}
+
+/* ==========================================
+   TEXTOS
+========================================== */
+
+.plato h3 {
+  margin: 12px 8px 5px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.35;
+}
+
+.plato h4 {
+  margin: 4px 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.plato p {
+  margin: 7px 5px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+/* ==========================================
+   BOTONES DE PRODUCTOS
+========================================== */
+
+.plato button {
+  background: var(--primary);
   color: white;
   border: none;
-  border-radius: 50%; /* Hace el botón circular */
-  width: 40px;
-  height: 40px;
-  font-size: 24px;
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: var(--transition);
+}
+
+.plato button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(255,134,31,0.25);
+}
+
+.plato button:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================
+   BOTÓN AGREGAR PRODUCTO
+========================================== */
+
+.add-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 43px;
+  height: 43px;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none; /* Quita el subrayado del enlace */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
-  transition: background-color 0.3s ease;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 50%;
+  font-size: 27px;
+  font-weight: 400;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: var(--transition);
 }
 
 .add-button:hover {
-  background-color: #218838; /* Color verde más oscuro al pasar el mouse */
+  background: var(--primary-dark);
+  transform: rotate(90deg) scale(1.08);
+}
+
+/* ==========================================
+   INFORMACIÓN
+========================================== */
+
+#about {
+  padding: 25px 18px;
+  margin-top: 25px;
+  text-align: center;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#about p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 22px 12px;
+  margin-top: 25px;
+  width: 100%;
+  border-top: 3px solid var(--primary);
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+@keyframes productoEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoEntrada {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (min-width: 600px) {
+
+  main {
+    padding: 30px 22px;
+  }
+
+  #platos-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .plato h3 {
+    font-size: 1.1rem;
+  }
+
+  .logo {
+    width: 20%;
+    max-width: 180px;
+  }
+}
+
+/* ==========================================
+   ORDENADORES
+========================================== */
+
+@media (min-width: 900px) {
+
+  main {
+    padding: 40px 25px;
+  }
+
+  #platos-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .categorias {
+    gap: 16px;
+  }
+}
+
+/* ==========================================
+   PANTALLAS GRANDES
+========================================== */
+
+@media (min-width: 1200px) {
+
+  #platos-container {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
